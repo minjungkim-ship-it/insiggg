@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <title>주간 인사이트 콘텐츠 — 700px</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #ffffff;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    }
+
+    .card {
+      width: 720px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 22px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    /* 헤더 */
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .icon-wrap {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: rgba(255,79,123,0.08);
+      border: 1px solid rgba(255,79,123,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .header-text { display: flex; flex-direction: column; gap: 2px; }
+    .label {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600;
+      color: rgba(0,0,0,0.40);
+    }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #FF4F7B; flex-shrink: 0;
+      animation: blink 1.4s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .main-title {
+      font-size: 18px; font-weight: 800;
+      color: rgba(0,0,0,0.85);
+      letter-spacing: -0.5px;
+    }
+
+    /* 구분선 */
+    .divider {
+      width: 100%; height: 1px;
+      background: rgba(0,0,0,0.08);
+      margin-bottom: 14px;
+    }
+
+    /* 인사이트 아이템 */
+    .insight-item {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 14px 16px;
+      background: #f4f4f4;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.06);
+      margin-bottom: 8px;
+    }
+    .insight-item:last-of-type { margin-bottom: 0; }
+
+    /* 인사이트 제목 줄 */
+    .insight-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .check-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(255,79,123,0.12);
+      color: #FF4F7B;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .insight-title {
+      font-size: 14px; font-weight: 800;
+      color: rgba(0,0,0,0.88);
+      letter-spacing: -0.3px;
+      line-height: 1.4;
+    }
+    .insight-title em {
+      font-style: normal;
+      color: #FF4F7B;
+    }
+
+    /* 본문 */
+    .insight-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-left: 28px;
+    }
+    .body-text {
+      font-size: 12px; font-weight: 500;
+      color: rgba(0,0,0,0.62);
+      letter-spacing: -0.2px;
+      line-height: 1.6;
+    }
+    .body-text em {
+      font-style: normal;
+      color: rgba(0,0,0,0.82);
+      font-weight: 700;
+    }
+    .body-text .pink {
+      color: #FF4F7B;
+      font-weight: 700;
+    }
+
+    /* 구분 점선 */
+    .inner-divider {
+      width: 100%; height: 1px;
+      background: rgba(0,0,0,0.05);
+      border: none;
+      border-top: 1px dashed rgba(0,0,0,0.10);
+      margin: 2px 0;
+    }
+
+    /* 추천 박스 */
+    .recommend-box {
+      margin-left: 28px;
+      padding: 8px 12px;
+      background: rgba(255,79,123,0.05);
+      border: 1px solid rgba(255,79,123,0.18);
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .rec-icon {
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .rec-text {
+      font-size: 12px; font-weight: 600;
+      color: rgba(0,0,0,0.72);
+      letter-spacing: -0.2px;
+      line-height: 1.55;
+    }
+    .rec-text em {
+      font-style: normal;
+      color: #FF4F7B;
+      font-weight: 700;
+    }
+
+    /* 상승 배지 */
+    .rank-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: rgba(255,79,123,0.10);
+      border: 1px solid rgba(255,79,123,0.22);
+      border-radius: 20px;
+      padding: 2px 8px;
+      font-size: 12px; font-weight: 700;
+      color: #FF4F7B;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .kw-inline {
+      display: inline-flex; align-items: center;
+      background: rgba(0,0,0,0.05);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 13px; font-weight: 700;
+      color: rgba(0,0,0,0.75);
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- 헤더 -->
+    <div class="card-header">
+      <div class="icon-wrap">💡</div>
+      <div class="header-text">
+        <span class="label"><span class="dot"></span>Weekly Insight</span>
+        <span class="main-title">이번 주 인사이트</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 인사이트 1: 팔찌 -->
+    <div class="insight-item">
+      <div class="insight-title-row">
+        <span class="check-badge">✔</span>
+        <span class="insight-title">이번 주 인기 키워드는 <em>팔찌</em>입니다</span>
+      </div>
+      <div class="insight-body">
+        <p class="body-text">
+          팔찌가 전주 대비 <span class="rank-badge">▲ 8</span> 상승하며 <em>19위</em>를 기록했습니다. 여름 시즌에는 액세서리를 활용한 스타일링 수요가 증가하는 경향이 있습니다.
+        </p>
+        <p class="body-text">
+          실제로 이번 주에는 팔찌뿐만 아니라 <em>목걸이</em> (15위), <em>반지</em> (26위) 등 액세서리 관련 키워드가 함께 상승하며 패션 소품 전반에 대한 관심 확대가 확인되었습니다.
+        </p>
+      </div>
+      <div class="inner-divider"></div>
+      <div class="recommend-box">
+        <span class="rec-icon">💬</span>
+        <span class="rec-text">
+          팔찌·반지·목걸이 등 <em>패션 소품을 운영 중</em>이시라면 액세서리 상품 노출 및 광고 운영을 확대해보세요. 의류 셀러의 경우에도 액세서리와 함께 스타일링된 <em>코디컷</em>을 활용해 구매 전환율을 높여보시는 것을 권장드립니다.
+        </span>
+      </div>
+    </div>
+
+    <!-- 인사이트 2: 뷰티·헬스 -->
+    <div class="insight-item">
+      <div class="insight-title-row">
+        <span class="check-badge">✔</span>
+        <span class="insight-title"><em>뷰티·헬스</em> 관련 키워드가 강세를 보이고 있습니다</span>
+      </div>
+      <div class="insight-body">
+        <p class="body-text">
+          급상승 키워드에서 <em>괄사</em> (+180%), <em>바디스크럽</em> (+162%), <em>단백질 쉐이크</em> (+139%) 등이 높은 상승률을 기록했습니다.
+        </p>
+        <p class="body-text">
+          여름 시즌이 본격화되면서 바디케어, 다이어트 관련 상품 탐색이 증가하고 있으며, 특히 <em>휴가철을 앞두고 자기관리 수요</em>가 확대되는 흐름이 확인됩니다.
+        </p>
+      </div>
+      <div class="inner-divider"></div>
+      <div class="recommend-box">
+        <span class="rec-icon">💬</span>
+        <span class="rec-text">
+          뷰티·헬스 카테고리를 운영 중이라면 <em>바디케어, 운동 보조</em> 등의 상품 노출도 함께 강화해보시는 것을 추천드립니다.
+        </span>
+      </div>
+    </div>
+
+    <!-- 인사이트 3: 식품·생활 -->
+    <div class="insight-item">
+      <div class="insight-title-row">
+        <span class="check-badge">✔</span>
+        <span class="insight-title"><em>식품·생활</em> 카테고리도 함께 성장하고 있습니다</span>
+      </div>
+      <div class="insight-body">
+        <p class="body-text">
+          이번 주 급상승 키워드에서 <em>빵지순례</em> (+165.1%), <em>빵</em> (+150.9%), <em>딸기</em> (+135.2%) 등 식품 관련 키워드와 함께 화장품 정리함, 갸루 네일팁, 비누 크런치, 클리커 등 생활·취미 카테고리 키워드도 상승세를 보였습니다.
+        </p>
+        <p class="body-text">
+          소비자들의 관심이 의류/잡화에 국한되지 않고 <em>식품·뷰티·생활용품 전반</em>으로 확산되고 있음을 보여줍니다.
+        </p>
+      </div>
+      <div class="inner-divider"></div>
+      <div class="recommend-box">
+        <span class="rec-icon">💬</span>
+        <span class="rec-text">
+          패션 상품 외에도 <em>취미·생활용품·뷰티 카테고리</em>를 운영 중이시라면 관련 키워드를 상품명 및 광고 운영에 적극 활용해보시는 것을 추천드립니다.
+        </span>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
